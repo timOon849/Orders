@@ -1,0 +1,25 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1920" d:DesignHeight="1080"
+        x:Class="Orders.MainWindow"
+        Title="Orders">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10" Spacing="10" IsVisible="False" Name="NavPanel">
+            <Button Content="Товары" Click="ShowProducts_Click" Margin="5,0"/>
+            <Button Content="Клиенты" Click="ShowCustomers_Click" Margin="5,0"/>
+            <Button Content="Заказы" Click="ShowOrders_Click" Margin="5,0"/>
+            <Button Content="Позиции заказов" Click="ShowOrderItems_Click" Margin="5,0"/>
+            <Button Content="Выйти" Click="LogoutButton_Click" Margin="5,0" HorizontalAlignment="Right"/>
+        </StackPanel>
+
+        <ContentControl Name="ListsContentControl" Grid.Row="1" Margin="0"/>
+    </Grid>
+</Window>

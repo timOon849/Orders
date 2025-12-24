@@ -1,0 +1,47 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:data="clr-namespace:Orders.Data;assembly=Orders"
+        x:Class="Orders.OrderEditDialog"
+        Title="Редактирование заказа"
+        Width="400"
+        Height="400"
+        WindowStartupLocation="CenterOwner">
+
+  <Grid Margin="20">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <TextBlock Grid.Row="0" Text="Клиент:" Margin="0,0,0,5"/>
+    <ComboBox Grid.Row="1" Name="CustomerCombo" Margin="0,0,0,10">
+      <ComboBox.ItemTemplate>
+        <DataTemplate DataType="data:Customer">
+          <TextBlock Text="{Binding FirstName}"/>
+        </DataTemplate>
+      </ComboBox.ItemTemplate>
+    </ComboBox>
+
+    <TextBlock Grid.Row="2" Text="Дата заказа:" Margin="0,0,0,5"/>
+    <DatePicker Grid.Row="3" Name="OrderDatePicker" Margin="0,0,0,10"/>
+
+    <TextBlock Grid.Row="4" Text="Сумма:" Margin="0,0,0,5"/>
+    <TextBox Grid.Row="5" Name="TotalAmountBox" Margin="0,0,0,10"/>
+
+    <TextBlock Grid.Row="6" Text="Статус:" Margin="0,0,0,5"/>
+    <TextBox Grid.Row="7" Name="StatusBox" Margin="0,0,0,20"/>
+
+    <StackPanel Grid.Row="8" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+      <Button Content="Сохранить" Click="SaveButton_Click" Width="100"/>
+      <Button Content="Отмена" Click="CancelButton_Click" Width="100"/>
+    </StackPanel>
+  </Grid>
+</Window>
+

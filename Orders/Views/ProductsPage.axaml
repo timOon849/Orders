@@ -1,0 +1,45 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800"
+             x:Class="Orders.ProductsPage">
+
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+
+    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10" Spacing="10">
+      <TextBlock Text="Товары" FontSize="18" FontWeight="Bold" VerticalAlignment="Center"/>
+      <Button Content="Добавить" Click="AddButton_Click" Margin="10,0"/>
+      <Button Content="Редактировать" Click="EditButton_Click" Margin="10,0"/>
+      <Button Content="Удалить" Click="DeleteButton_Click" Margin="10,0"/>
+      <Button Name="SortButton" Content="↑ Сортировка" Click="SortButton_Click" Margin="10,0"/>
+    </StackPanel>
+
+    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="10" Spacing="10">
+      <TextBlock Text="Поиск:" VerticalAlignment="Center"/>
+      <TextBox Name="SearchBox" 
+               Watermark="Введите текст для поиска..."
+               Width="300"
+               TextChanged="SearchBox_TextChanged"/>
+      <TextBlock Text="Категория:" VerticalAlignment="Center" Margin="20,0,0,0"/>
+      <ComboBox Name="CategoryFilter" 
+                Width="200"
+                SelectionChanged="CategoryFilter_SelectionChanged"/>
+      <Button Content="Сбросить фильтры" Click="ResetFilters_Click" Margin="10,0"/>
+    </StackPanel>
+
+    <DataGrid Name="DataGrid" 
+              Grid.Row="2" 
+              AutoGenerateColumns="True"
+              IsReadOnly="True"
+              SelectionMode="Single"
+              Margin="10"
+              Sorting="DataGrid_Sorting"/>
+  </Grid>
+</UserControl>
+

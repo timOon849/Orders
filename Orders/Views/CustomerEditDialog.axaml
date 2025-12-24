@@ -1,0 +1,45 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Orders.CustomerEditDialog"
+        Title="Редактирование клиента"
+        Width="400"
+        Height="450"
+        WindowStartupLocation="CenterOwner">
+
+  <Grid Margin="20">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <TextBlock Grid.Row="0" Text="Имя:" Margin="0,0,0,5"/>
+    <TextBox Grid.Row="1" Name="FirstNameBox" Margin="0,0,0,10"/>
+
+    <TextBlock Grid.Row="2" Text="Фамилия:" Margin="0,0,0,5"/>
+    <TextBox Grid.Row="3" Name="LastNameBox" Margin="0,0,0,10"/>
+
+    <TextBlock Grid.Row="4" Text="Email:" Margin="0,0,0,5"/>
+    <TextBox Grid.Row="5" Name="EmailBox" Margin="0,0,0,10"/>
+
+    <TextBlock Grid.Row="6" Text="Телефон:" Margin="0,0,0,5"/>
+    <TextBox Grid.Row="7" Name="PhoneBox" Margin="0,0,0,10"/>
+
+    <TextBlock Grid.Row="8" Text="Город:" Margin="0,0,0,5"/>
+    <TextBox Grid.Row="9" Name="CityBox" Margin="0,0,0,20"/>
+
+    <StackPanel Grid.Row="10" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+      <Button Content="Сохранить" Click="SaveButton_Click" Width="100"/>
+      <Button Content="Отмена" Click="CancelButton_Click" Width="100"/>
+    </StackPanel>
+  </Grid>
+</Window>
+

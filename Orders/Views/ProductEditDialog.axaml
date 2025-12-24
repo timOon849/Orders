@@ -1,0 +1,39 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Orders.ProductEditDialog"
+        Title="Редактирование товара"
+        Width="400"
+        Height="350"
+        WindowStartupLocation="CenterOwner">
+
+  <Grid Margin="20">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <TextBlock Grid.Row="0" Text="Название:" Margin="0,0,0,5"/>
+    <TextBox Grid.Row="1" Name="NameBox" Margin="0,0,0,10"/>
+
+    <TextBlock Grid.Row="2" Text="Категория:" Margin="0,0,0,5"/>
+    <TextBox Grid.Row="3" Name="CategoryBox" Margin="0,0,0,10"/>
+
+    <TextBlock Grid.Row="4" Text="Цена:" Margin="0,0,0,5"/>
+    <TextBox Grid.Row="5" Name="PriceBox" Margin="0,0,0,10"/>
+
+    <TextBlock Grid.Row="6" Text="Количество на складе:" Margin="0,0,0,5"/>
+    <TextBox Grid.Row="7" Name="StockBox" Margin="0,0,0,20"/>
+
+    <StackPanel Grid.Row="8" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+      <Button Content="Сохранить" Click="SaveButton_Click" Width="100"/>
+      <Button Content="Отмена" Click="CancelButton_Click" Width="100"/>
+    </StackPanel>
+  </Grid>
+</Window>
+
