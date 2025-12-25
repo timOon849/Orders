@@ -13,6 +13,7 @@ public partial class OrdersPage : UserControl
     private List<OrderView> _allOrders = new();
     private string _currentSearch = string.Empty;
     private string? _currentStatus = null;
+    private bool _sortAscending = true;
 
     public OrdersPage()
     {
@@ -51,8 +52,52 @@ public partial class OrdersPage : UserControl
         StatusFilter.SelectedIndex = 0;
     }
 
-    private string? _sortColumn;
-    private bool _sortAscending = true;
+    private void ApplyFilters() => ApplySorting();
+
+    private void SearchBox_TextChanged(object? sender, TextChangedEventArgs e)
+    {
+        _currentSearch = SearchBox.Text ?? string.Empty;
+        ApplyFilters();
+    }
+
+    private void StatusFilter_SelectionChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        _currentStatus = StatusFilter.SelectedItem as string;
+        ApplyFilters();
+    }
+
+    private void ResetFilters_Click(object? sender, RoutedEventArgs e)
+    {
+        SearchBox.Text = string.Empty;
+        StatusFilter.SelectedIndex = 0;
+        _currentSearch = string.Empty;
+        _currentStatus = null;
+        _sortAscending = true;
+        SortButton.Content = "↑ Сортировка";
+        ApplyFilters();
+    }
+
+    private void SortButton_Click(object? sender, RoutedEventArgs e)
+    {
+        _sortAscending = !_sortAscending;
+        SortButton.Content = _sortAscending ? "↑ Сортировка" : "↓ Сортировка";
+        ApplySorting();
+    }
+
+    private void DataGrid_Sorting(object? sender, DataGridColumnEventArgs e)
+    {
+        e.Handled = true;
+        _sortAscending = !_sortAscending;
+        ApplySorting();
+    }
+
+    private void ApplySorting()
+    {
+        var filtered = GetFilteredData();
+        DataGrid.ItemsSource = _sortAscending 
+            ? filtered.OrderBy(o => o.OrderDate).ToList()
+            : filtered.OrderByDescending(o => o.OrderDate).ToList();
+    }
 
     private IEnumerable<OrderView> GetFilteredData()
     {
@@ -73,69 +118,6 @@ public partial class OrdersPage : UserControl
         }
 
         return filtered;
-    }
-
-    private void ApplyFilters() => ApplySorting();
-
-    private void ApplySorting()
-    {
-        var filtered = GetFilteredData();
-        
-        if (string.IsNullOrEmpty(_sortColumn))
-        {
-            DataGrid.ItemsSource = filtered.ToList();
-            return;
-        }
-
-        var sorted = _sortColumn switch
-        {
-            "OrderDate" or "Order Date" => _sortAscending ? filtered.OrderBy(o => o.OrderDate) : filtered.OrderByDescending(o => o.OrderDate),
-            "TotalAmount" or "Total Amount" => _sortAscending ? filtered.OrderBy(o => o.TotalAmount) : filtered.OrderByDescending(o => o.TotalAmount),
-            "Status" => _sortAscending ? filtered.OrderBy(o => o.Status ?? "") : filtered.OrderByDescending(o => o.Status ?? ""),
-            "CustomerName" or "Customer Name" => _sortAscending ? filtered.OrderBy(o => o.CustomerName ?? "") : filtered.OrderByDescending(o => o.CustomerName ?? ""),
-            _ => filtered
-        };
-
-        DataGrid.ItemsSource = sorted.ToList();
-    }
-
-    private void SearchBox_TextChanged(object? sender, TextChangedEventArgs e)
-    {
-        _currentSearch = SearchBox.Text ?? string.Empty;
-        ApplyFilters();
-    }
-
-    private void StatusFilter_SelectionChanged(object? sender, SelectionChangedEventArgs e)
-    {
-        _currentStatus = StatusFilter.SelectedItem as string;
-        ApplyFilters();
-    }
-
-    private void ResetFilters_Click(object? sender, RoutedEventArgs e)
-    {
-        SearchBox.Text = string.Empty;
-        StatusFilter.SelectedIndex = 0;
-        _currentSearch = string.Empty;
-        _currentStatus = null;
-        ApplyFilters();
-    }
-
-    private void DataGrid_Sorting(object? sender, DataGridColumnEventArgs e)
-    {
-        e.Handled = true;
-        if (e.Column == null) return;
-        
-        var columnName = e.Column.Header?.ToString() ?? "";
-        if (_sortColumn == columnName)
-            _sortAscending = !_sortAscending;
-        else
-        {
-            _sortColumn = columnName;
-            _sortAscending = true;
-        }
-        
-        SortButton.Content = _sortAscending ? "↑ Сортировка" : "↓ Сортировка";
-        ApplySorting();
     }
 
     private async void AddButton_Click(object? sender, RoutedEventArgs e)
@@ -185,21 +167,4 @@ public partial class OrdersPage : UserControl
         LoadData();
         LoadStatuses();
     }
-
-    private void SortButton_Click(object? sender, RoutedEventArgs e)
-    {
-        if (string.IsNullOrEmpty(_sortColumn))
-        {
-            _sortColumn = "OrderDate";
-            _sortAscending = true;
-        }
-        else
-        {
-            _sortAscending = !_sortAscending;
-        }
-        SortButton.Content = _sortAscending ? "↑ Сортировка" : "↓ Сортировка";
-        ApplySorting();
-    }
-
 }
-

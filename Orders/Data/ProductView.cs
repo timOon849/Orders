@@ -12,3 +12,4 @@ public class ProductView
     public DateOnly? CreatedDate { get; set; }
 }
 
+

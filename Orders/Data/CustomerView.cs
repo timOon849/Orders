@@ -1,3 +1,5 @@
+using System;
+
 namespace Orders.Data;
 
 public class CustomerView
@@ -10,4 +12,5 @@ public class CustomerView
     public string? City { get; set; }
     public DateOnly? RegistrationDate { get; set; }
 }
+
 

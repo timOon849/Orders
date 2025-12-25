@@ -12,6 +12,7 @@ public partial class ProductsPage : UserControl
     private List<ProductView> _allProducts = new();
     private string _currentSearch = string.Empty;
     private string? _currentCategory = null;
+    private bool _sortAscending = true;
 
     public ProductsPage()
     {
@@ -68,49 +69,31 @@ public partial class ProductsPage : UserControl
         CategoryFilter.SelectedIndex = 0;
         _currentSearch = string.Empty;
         _currentCategory = null;
-        _sortColumn = null;
+        _sortAscending = true;
+        SortButton.Content = "↑ Сортировка";
         ApplyFilters();
     }
 
-    private string? _sortColumn;
-    private bool _sortAscending = true;
+    private void SortButton_Click(object? sender, RoutedEventArgs e)
+    {
+        _sortAscending = !_sortAscending;
+        SortButton.Content = _sortAscending ? "↑ Сортировка" : "↓ Сортировка";
+        ApplySorting();
+    }
 
     private void DataGrid_Sorting(object? sender, DataGridColumnEventArgs e)
     {
         e.Handled = true;
-        if (e.Column == null) return;
-        
-        var columnName = e.Column.Header?.ToString() ?? "";
-        if (_sortColumn == columnName)
-            _sortAscending = !_sortAscending;
-        else
-        {
-            _sortColumn = columnName;
-            _sortAscending = true;
-        }
-        
-        SortButton.Content = _sortAscending ? "↑ Сортировка" : "↓ Сортировка";
+        _sortAscending = !_sortAscending;
         ApplySorting();
     }
 
     private void ApplySorting()
     {
         var filtered = GetFilteredData();
-        if (string.IsNullOrEmpty(_sortColumn))
-        {
-            DataGrid.ItemsSource = filtered.ToList();
-            return;
-        }
-
-        var sorted = _sortColumn switch
-        {
-            "ProductName" or "Product Id" => _sortAscending ? filtered.OrderBy(p => p.ProductName) : filtered.OrderByDescending(p => p.ProductName),
-            "Category" => _sortAscending ? filtered.OrderBy(p => p.Category ?? "") : filtered.OrderByDescending(p => p.Category ?? ""),
-            "Price" => _sortAscending ? filtered.OrderBy(p => p.Price) : filtered.OrderByDescending(p => p.Price),
-            "StockQuantity" or "Stock Quantity" => _sortAscending ? filtered.OrderBy(p => p.StockQuantity ?? 0) : filtered.OrderByDescending(p => p.StockQuantity ?? 0),
-            _ => filtered
-        };
-        DataGrid.ItemsSource = sorted.ToList();
+        DataGrid.ItemsSource = _sortAscending 
+            ? filtered.OrderBy(p => p.ProductName).ToList()
+            : filtered.OrderByDescending(p => p.ProductName).ToList();
     }
 
     private IEnumerable<ProductView> GetFilteredData()
@@ -179,21 +162,4 @@ public partial class ProductsPage : UserControl
         LoadData();
         LoadCategories();
     }
-
-    private void SortButton_Click(object? sender, RoutedEventArgs e)
-    {
-        if (string.IsNullOrEmpty(_sortColumn))
-        {
-            _sortColumn = "ProductName";
-            _sortAscending = true;
-        }
-        else
-        {
-            _sortAscending = !_sortAscending;
-        }
-        SortButton.Content = _sortAscending ? "↑ Сортировка" : "↓ Сортировка";
-        ApplySorting();
-    }
-
 }
-
